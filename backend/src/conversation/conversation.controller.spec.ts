@@ -279,7 +279,6 @@ describe('ConversationController', () => {
 
       expect(conversationService.processConversation).not.toHaveBeenCalled();
     });
-
     it('should reject collected information keys that are identical after trimming', async () => {
       const result = controller.createConversation({
         ...validRequest,
