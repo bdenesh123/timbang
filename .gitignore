@@ -1,0 +1,46 @@
+
+# Dependencies
+node_modules/
+
+# Nuxt generated files
+.nuxt/
+.nitro/
+.output/
+.data/
+
+# Build output
+dist/
+build/
+
+# Cache and TypeScript build information
+.cache/
+*.tsbuildinfo
+
+# Test output
+coverage/
+.nyc_output/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime files
+*.pid
+*.seed
+*.pid.lock
+
+# Operating system
+.DS_Store
+
+# IDE and editor files
+.idea/
+.fleet/
