@@ -138,6 +138,7 @@ describe('AiOrchestrationService', () => {
       expect(parse).toHaveBeenCalledWith(
         expect.objectContaining({
           model: 'test-model',
+          store: false,
           max_output_tokens: 200,
           reasoning: { effort: 'low' },
           input: [
@@ -192,6 +193,7 @@ describe('AiOrchestrationService', () => {
       expect(parse).toHaveBeenCalledWith(
         expect.objectContaining({
           model: 'test-model',
+          store: false,
           max_output_tokens: 1000,
           reasoning: { effort: 'low' },
           input: [
@@ -215,6 +217,7 @@ describe('AiOrchestrationService', () => {
       expect(parse).toHaveBeenCalledWith(
         expect.objectContaining({
           model: 'test-model',
+          store: false,
           max_output_tokens: 1000,
           reasoning: { effort: 'low' },
           input: [
@@ -231,7 +234,10 @@ describe('AiOrchestrationService', () => {
       );
     });
 
-    it('should parse valid questions and summaries through the actual SDK', async () => {
+    it('should parse valid responses and send store: false through the actual SDK', async () => {
+      const classificationFetch = mockFetch(
+        sdkResponse(JSON.stringify({ category: 'electronics' })),
+      );
       const questionFetch = mockFetch(
         sdkResponse(JSON.stringify({ response: question })),
       );
@@ -239,6 +245,11 @@ describe('AiOrchestrationService', () => {
         sdkResponse(JSON.stringify({ response: summary })),
       );
 
+      await expect(
+        createSdkService(classificationFetch).classifyPurchaseCategory(
+          purchase,
+        ),
+      ).resolves.toEqual({ category: 'electronics' });
       await expect(
         createSdkService(questionFetch).generateStructuredResponse(
           'system',
@@ -248,8 +259,15 @@ describe('AiOrchestrationService', () => {
       await expect(
         createSdkService(summaryFetch).generateSummary('system', 'input'),
       ).resolves.toEqual(summary);
-      expect(questionFetch).toHaveBeenCalledTimes(1);
-      expect(summaryFetch).toHaveBeenCalledTimes(1);
+
+      for (const fetch of [classificationFetch, questionFetch, summaryFetch]) {
+        expect(fetch).toHaveBeenCalledTimes(1);
+        const request = fetch.mock.calls[0]?.[1];
+        expect(request?.body).toEqual(expect.any(String));
+        expect(JSON.parse(String(request?.body))).toEqual(
+          expect.objectContaining({ store: false }),
+        );
+      }
     });
   });
 
