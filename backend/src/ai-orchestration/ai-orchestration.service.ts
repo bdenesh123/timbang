@@ -44,6 +44,7 @@ export class AiOrchestrationService {
 
       const response = await client.responses.parse({
         model,
+        store: false,
         input: [
           {
             role: 'system',
@@ -88,6 +89,7 @@ export class AiOrchestrationService {
 
       const response = await client.responses.parse({
         model,
+        store: false,
         input: [
           {
             role: 'system',
@@ -130,6 +132,7 @@ export class AiOrchestrationService {
 
       const response = await client.responses.parse({
         model,
+        store: false,
         input: [
           {
             role: 'system',
